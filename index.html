@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Tile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="eyebrow">URL Image Puzzle</p>
+        <h1>Pulse Tile</h1>
+        <p class="subtitle">Paste any image URL and turn it into a clean sliding puzzle.</p>
+      </div>
+
+      <section class="panel stats-panel">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span>Moves</span>
+            <strong id="movesLabel">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Time</span>
+            <strong id="timeLabel">00:00</strong>
+          </div>
+          <div class="stat-card">
+            <span>Mode</span>
+            <strong id="modeBadge">URL</strong>
+          </div>
+          <div class="stat-card">
+            <span>Status</span>
+            <strong id="statusBadge">Idle</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel controls-panel">
+        <h2>Controls</h2>
+        <div class="control-row">
+          <input id="imageUrlInput" type="url" placeholder="Paste image URL here" />
+          <button id="assignUrlButton" class="primary">Load Image</button>
+        </div>
+        <div class="control-row">
+          <button id="startButton" class="primary">Start Puzzle</button>
+          <button id="shuffleButton">Shuffle</button>
+        </div>
+        <div class="control-row">
+          <button id="hintButton">Hint Tile</button>
+          <button id="restartButton">Restart</button>
+        </div>
+        <div class="control-row">
+          <button id="pauseButton">Pause</button>
+          <button id="soundButton">Sound On</button>
+        </div>
+      </section>
+
+      <section class="panel info-panel">
+        <h2>How to play</h2>
+        <ul>
+          <li>Click or tap a tile next to the blank space to slide it.</li>
+          <li>Use arrow keys or WASD to move tiles on desktop.</li>
+          <li>Load a new image URL any time to create a fresh puzzle.</li>
+          <li>Use the preview button to check the full image while solving.</li>
+        </ul>
+      </section>
+
+      <section class="panel feed-panel">
+        <h2>Live Feed</h2>
+        <div id="messageFeed" class="message-feed" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <main class="game-area">
+      <section class="hero-card panel">
+        <div>
+          <p class="eyebrow">Fresh Layout</p>
+          <h2>A calmer, cleaner puzzle built around one image URL.</h2>
+          <p class="hero-copy">Paste an image link, start the puzzle, and slide the tiles into place with a polished color palette and improved spacing.</p>
+        </div>
+        <div class="hero-chip-row">
+          <div class="hero-chip">
+            <span>Board</span>
+            <strong>4 x 4</strong>
+          </div>
+          <div class="hero-chip accent">
+            <span>Focus</span>
+            <strong>Image URL</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="board-card panel">
+        <div class="board-top">
+          <div>
+            <h2 id="boardTitle">Load an image to begin</h2>
+            <p id="boardSubtitle">Your puzzle board will use the URL you enter above.</p>
+          </div>
+          <div class="badge-group">
+            <span id="boardModeBadge" class="badge">4x4 Board</span>
+            <span id="statusBadge" class="badge muted">Idle</span>
+          </div>
+        </div>
+
+        <div class="camera-bar">
+          <button id="cameraButton" class="primary camera-button">Peek Image</button>
+          <p id="targetLabel" class="camera-target">The preview shows the full reference image.</p>
+        </div>
+
+        <div id="board" class="board" aria-label="Image puzzle board" role="grid"></div>
+      </section>
+
+      <section class="panel footer-panel">
+        <div>
+          <h3>Objective</h3>
+          <p>Slide the pieces until the full image is restored.</p>
+        </div>
+        <div>
+          <h3>Keyboard</h3>
+          <p>Use arrow keys or WASD to move the blank space around the board.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="overlay" class="overlay hidden" aria-hidden="true">
+    <div class="overlay-card panel">
+      <p class="eyebrow">Puzzle Complete</p>
+      <h2 id="overlayTitle">Great work</h2>
+      <p id="overlayText">You rebuilt the image.</p>
+      <div class="overlay-actions">
+        <button id="playAgainButton" class="primary">Play Again</button>
+        <button id="changeImageButton">Change Image</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="peekOverlay" class="peek-overlay hidden" aria-hidden="true">
+    <div class="peek-card panel">
+      <img id="peekImage" alt="Puzzle preview" />
+      <p id="peekCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
